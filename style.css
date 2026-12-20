@@ -223,7 +223,7 @@ main section {
     border-radius: var(--border-radius);
 }
 
-/* --- THE MAGIC: Style the :checked state --- */
+/* Checked inputs style their immediately following labels. */
 
 /* Create the "dot" for the radio button */
 .smart-form input[type="radio"]:checked + label::before {
@@ -235,7 +235,7 @@ main section {
 /* Create the "checkmark" for the checkbox */
 .smart-form input[type="checkbox"]:checked + label::before {
     background-color: var(--primary-color);
-    /* This creates a checkmark using a border trick */
+    /* Use the checkmark glyph in the label's marker. */
     content: '\2713'; /* Unicode checkmark character */
     color: var(--white);
     text-align: center;
@@ -264,6 +264,8 @@ main section {
     outline: 3px solid var(--primary-color);
     border-color: var(--primary-color);
 }
+
+/* Mobile navigation checkbox and hamburger label. */
 .nav-toggle-checkbox {
     display: none;
 }
@@ -323,6 +325,7 @@ header nav a {
     padding: 1rem;
 }
 
+/* The checkbox and nav share a parent, with nav later in the markup. */
 .nav-toggle-checkbox:checked ~ nav {
     display: block;
 }
